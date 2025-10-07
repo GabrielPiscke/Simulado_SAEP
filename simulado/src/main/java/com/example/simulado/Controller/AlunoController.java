@@ -19,17 +19,17 @@ public class AlunoController {
     private AlunoService service;
 
     @PostMapping
-    public ResponseEntity<AlunoDTO> create (@RequestBody AlunoDTO livroDTO){
-        AlunoDTO livro = service.saveDto(livroDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(livro);
+    public ResponseEntity<AlunoDTO> create (@RequestBody AlunoDTO alunoDTO){
+        AlunoDTO aluno = service.saveDto(alunoDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(aluno);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<AlunoDTO> getById (@PathVariable Long id){
-        Optional<AlunoDTO> livro = service.getById(id);
+        Optional<AlunoDTO> aluno = service.getById(id);
         
-        if(livro.isPresent()){
-            return ResponseEntity.ok(livro.get());
+        if(aluno.isPresent()){
+            return ResponseEntity.ok(aluno.get());
         }else{
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
@@ -41,8 +41,8 @@ public class AlunoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AlunoDTO> update (@PathVariable Long id, @RequestBody AlunoDTO livroDTO){
-        Optional<AlunoDTO> livrOptional = service.update(id, livroDTO);
+    public ResponseEntity<AlunoDTO> update (@PathVariable Long id, @RequestBody AlunoDTO alunoDTO){
+        Optional<AlunoDTO> livrOptional = service.update(id, alunoDTO);
 
         if(livrOptional.isPresent()){
             return ResponseEntity.ok(livrOptional.get());
@@ -59,8 +59,4 @@ public class AlunoController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
-
-    
-
-
 }

@@ -1,0 +1,7 @@
+com\example\simulado\Repository\AlunoRepository.class
+com\example\simulado\Service\AlunoService.class
+com\example\simulado\Controller\AlunoController.class
+com\example\simulado\DTO\AlunoDTO.class
+com\example\simulado\Config\WebConfig.class
+com\example\simulado\SimuladoApplication.class
+com\example\simulado\Entity\Aluno.class
